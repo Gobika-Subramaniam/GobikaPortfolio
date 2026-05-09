@@ -28,9 +28,9 @@ const AboutSection = () => {
     {
       degree: 'Bachelor of Engineering in Computer Science Engineering',
       institution: 'Nandha Engineering College',
-      period: 'November 2022 - March 2026',
+      period: 'November 2022 - May 2026',
       cgpa: '8.7',
-      status: 'Current'
+      status: 'Completed'
     },
     {
       degree: 'Higher Secondary School',
@@ -67,7 +67,7 @@ const AboutSection = () => {
               <div className="space-y-4 text-muted-foreground">
                <p> I'm a creative and detail-oriented <strong>UI/UX Designer</strong> and <strong>Frontend Developer</strong> with a strong foundation in user research, wireframing, prototyping, and responsive design. I’m passionate about crafting intuitive digital experiences that not only look great but also function seamlessly. </p> 
                <p> Alongside my design skills, I have a deep interest in <strong>coding and frontend development</strong>. I enjoy turning designs into interactive, responsive interfaces using modern web technologies. Solving logical challenges and optimizing user interactions through clean, efficient code is something I truly love. </p>
-                <p> Skilled in tools like <strong>Figma</strong> for design and <strong>HTML, CSS and React</strong> for development, I believe in combining empathy, creativity, and technical precision to build impactful, user-centered solutions. </p>
+                <p> Skilled in tools like <strong>Figma</strong> for design and <strong>HTML, CSS and React</strong> for development, I believe in combining empathy, creativity and technical precision to build impactful, user-centered solutions. </p>
                  <p> Known for my strong collaboration, problem-solving mindset and adaptability, I thrive in agile environments and enjoy working closely with teams to transform ideas into real world products. </p>
               </div>
 

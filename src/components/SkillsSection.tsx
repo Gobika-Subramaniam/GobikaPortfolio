@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Code2, Database, Monitor, PenTool, Layers, Users
+  Code2, Database, Monitor, GitBranch, PenTool, Layers, Users
 } from "lucide-react";
 
 const SkillsSection = () => {
@@ -26,6 +26,15 @@ const SkillsSection = () => {
       skills: [
         { name: "HTML 🌐", level: 50},
         { name: "CSS 🎨", level: 50},
+      ]
+    },
+    {
+      title: "Tools & Platforms",
+      icon: <GitBranch className="w-6 h-6 text-green-400" />,
+      skills: [
+        { name: "Git", level: 80 },
+        { name: "GitHub", level: 85 },
+        { name: "VS Code", level: 90 }
       ]
     },
     {

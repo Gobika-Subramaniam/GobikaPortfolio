@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Github, Linkedin, Phone, Mail, Download, FileText, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import myPhoto from '@/assets/images/my photo.png';
-import resumeFile from '@/assets/resume/GOBIKA_resume.pdf'; // ✅ Import resume file directly
+import resumeFile from '@/assets/resume/S_Gobika.pdf'; // ✅ Import resume file directly
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -12,31 +12,37 @@ const HeroSection = () => {
 
   // Typing animation
   useEffect(() => {
-    setIsVisible(true);
-    let index = 0;
-    let isDeleting = false;
+  setIsVisible(true);
 
-    const type = () => {
-      if (!isDeleting && index < typingString.length) {
-        setTypedText(typingString.substring(0, index + 1));
-        index++;
-        setTimeout(type, 100);
-      } else if (isDeleting && index > 0) {
-        setTypedText(typingString.substring(0, index - 1));
-        index--;
-        setTimeout(type, 60);
-      } else {
-        if (!isDeleting && index === typingString.length) {
-          setTimeout(() => (isDeleting = true), 1500);
-        } else if (isDeleting && index === 0) {
-          isDeleting = false;
-        }
-        setTimeout(type, 300);
+  let index = 0;
+  let isDeleting = false;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const type = () => {
+    if (!isDeleting && index < typingString.length) {
+      setTypedText(typingString.substring(0, index + 1));
+      index++;
+      timer = setTimeout(type, 100);
+    } else if (isDeleting && index > 0) {
+      setTypedText(typingString.substring(0, index - 1));
+      index--;
+      timer = setTimeout(type, 60);
+    } else {
+      if (!isDeleting && index === typingString.length) {
+        setTimeout(() => {
+          isDeleting = true;
+          type();
+        }, 1500);
+      } else if (isDeleting && index === 0) {
+        isDeleting = false;
+        type();
       }
-    };
+    }
+  };
 
-    const timeoutId = setTimeout(type, 500);
-    return () => clearTimeout(timeoutId);
+  timer = setTimeout(type, 500);
+
+  return () => clearTimeout(timer);
   }, []);
 
   // ✅ Use imported file for viewing/downloading

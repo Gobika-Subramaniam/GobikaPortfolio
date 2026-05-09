@@ -2,12 +2,35 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Github, RotateCw } from "lucide-react";
+
+import PomegranateFruitDiseaseDetection from "@/assets/images/PomegranateFruitDiseaseDetection.png";
+import EventTechFinder from "@/assets/images/EventTechFinder.png";
 import b1 from "@/assets/images/b1.png";
 import objectDetection from "@/assets/images/objectDetection.jpg";     
 import sentimentAnalysis from "@/assets/images/sentimentAnalysis.webp";     
 
 const Projects = () => {
   const projects = [
+     {
+      title: "Pomegranate Fruit Disease Detection",
+      description:
+        "AI-powered system to detect diseases in pomegranate fruits using machine learning and image processing.",
+      detailedDescription:
+        "This project is a Final Year AI/ML application that uses image classification techniques to detect diseases in pomegranate fruits. It is built using machine learning models integrated with a React frontend for user interaction. The system helps farmers and agricultural users identify fruit diseases early and improve crop health through accurate predictions.",
+      image: PomegranateFruitDiseaseDetection,
+      technologies: ["AI/ML", "React JS"],
+      githubUrl: "https://github.com/Gobika-Subramaniam/Final-year-project_CMAF",
+    },
+    {
+    title: "Event Tech Finder",
+    description:
+      "A web platform that helps students discover and register for upcoming events conducted across different colleges.",
+    detailedDescription:
+      "Event Tech Finder is a student-focused event discovery system built using React and SQL. It allows colleges to publish events and students to explore, register and stay updated with inter-college opportunities. The system improves event accessibility and simplifies registration workflow.",
+    image: EventTechFinder, 
+    technologies: ["React", "SQL"],
+    githubUrl: "https://github.com/Gobika-Subramaniam/Event-Tech-Finder",
+    },
     {
       title: "Bakery Web Page",
       description:
