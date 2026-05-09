@@ -58,9 +58,6 @@ const AboutSection = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-gradient mb-4">
               About Me
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Passionate about creating meaningful digital experiences through thoughtful design
-            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -68,20 +65,10 @@ const AboutSection = () => {
             <div className="glass-card p-8">
               <h3 className="text-2xl font-semibold text-gradient mb-6">My Journey</h3>
               <div className="space-y-4 text-muted-foreground">
-                <p>
-                  I'm a creative and detail-oriented UI/UX Designer with a strong foundation in user research, 
-                  wireframing, prototyping and responsive design. My passion lies in creating intuitive 
-                  user experiences that bridge the gap between user needs and business goals.
-                </p>
-                <p>
-                  Skilled in tools like Figma, I have experience designing user flows and clean interfaces 
-                  for both web and mobile platforms. I believe in combining empathy with technical skills 
-                  to deeply understand user needs and translate them into practical, beautiful design solutions.
-                </p>
-                <p>
-                  Known for strong collaboration, problem-solving and a user-centered mindset, I thrive 
-                  in agile environments and enjoy working closely with development teams to bring designs to life.
-                </p>
+               <p> I'm a creative and detail-oriented <strong>UI/UX Designer</strong> and <strong>Frontend Developer</strong> with a strong foundation in user research, wireframing, prototyping, and responsive design. I’m passionate about crafting intuitive digital experiences that not only look great but also function seamlessly. </p> 
+               <p> Alongside my design skills, I have a deep interest in <strong>coding and frontend development</strong>. I enjoy turning designs into interactive, responsive interfaces using modern web technologies. Solving logical challenges and optimizing user interactions through clean, efficient code is something I truly love. </p>
+                <p> Skilled in tools like <strong>Figma</strong> for design and <strong>HTML, CSS and React</strong> for development, I believe in combining empathy, creativity, and technical precision to build impactful, user-centered solutions. </p>
+                 <p> Known for my strong collaboration, problem-solving mindset and adaptability, I thrive in agile environments and enjoy working closely with teams to transform ideas into real world products. </p>
               </div>
 
               {/* Key Highlights */}

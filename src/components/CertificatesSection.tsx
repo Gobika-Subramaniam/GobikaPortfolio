@@ -2,6 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import { Award, ChevronLeft, ChevronRight, Images } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+import DeloitteCertificate from "@/assets/images/DeloitteCertificate.png";
+import AIPoweredCyberSecurityDefense from "@/assets/images/AI Powered Cyber Security Defense.jpg";
+import FullStackusingAI from "@/assets/images/Full Stack using AI.jpg";     
+import UIUXCourseCertificate from "@/assets/images/UIUX Course Certificate.jpg";     
+import NPTEL_Certificate from "@/assets/images/NPTEL_Certificate.jpg";     
+import UXandUIDesigningwithColorTheory from "@/assets/images/UX and UI - Designing with Color Theory.jpg";     
+
+
 const CertificatesSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -11,55 +19,65 @@ const CertificatesSection = () => {
 
   // Certificates + Design Projects
   const certificates = [
+    {
+  id: 1,
+  title: 'Data Analytics Job Simulation',
+  organization: 'Deloitte (via Forage)',
+  date: 'February 4, 2026',
+  description:
+    'Certificate of Completion for the Data Analytics Job Simulation, where I worked on data analysis and forensic technology tasks using real-world business scenarios.',
+  type: 'Completion',
+  image: DeloitteCertificate,
+},
   {
-    id: 1,
+    id: 2,
     title: 'Full Stack using AI',
     organization: 'NoviTech R&D Private Limited',
     date: 'September 28, 2025',
     description:
       'Certificate of Completion for the 2-hour Bootcamp on Leveraging Full Stack with AI, integrating artificial intelligence into full stack web development.',
     type: 'Completion',
-    image: '/public/images/Full Stack using AI.jpg', // preview version of uploaded PDF
+    image: FullStackusingAI, 
   },
   {
-    id: 2,
+    id: 3,
     title: 'UI/UX Course',
     organization: 'NoviTech R&D Private Limited',
     date: 'August 13 - September 16, 2025',
     description:
       'Successfully completed 30 days master class, an advanced UI/UX course covering user research, wireframing, prototyping, usability testing and interaction design best practices.',
     type: 'Completion',
-    image: '/public/images/UIUX Course Certificate.jpg', 
+    image: UIUXCourseCertificate, 
   },
   {
-    id: 3,
+    id: 4,
     title: 'AI Powered Cyber Security Defense',
     organization: 'NoviTech R&D Private Limited',
     date: 'September 13, 2025',
     description:
       'Certificate of Completion for the 2-hour Bootcamp on AI Powered Cyber Security Defense, focusing on intelligent threat detection and prevention using AI systems.',
     type: 'Completion',
-    image: '/public/images/AI Powered Cyber Security Defense.jpg', // or generated thumbnail from the uploaded PDF
+    image: AIPoweredCyberSecurityDefense, 
   },
   {
-    id: 4,
+    id: 5,
     title: 'UX and UI – Designing with Color Theory',
     organization: 'Infosys Springboard',
     date: 'October 2024',
     description:
       'Certificate of Completion for mastering color theory in UX and UI design, focusing on color psychology, accessibility and visual harmony.',
     type: 'Completion',
-    image: '/public/images/UX and UI - Designing with Color Theory.jpg',
+    image: UXandUIDesigningwithColorTheory,
   },
   {
-    id: 5,
+    id: 6,
     title: 'NPTEL - Cybersecurity and Privacy',
     organization: 'NPTEL (IIT)',
     date: 'July - October 2024',
     description:
       'Completed the NPTEL certified course on Cybersecurity and Privacy, focusing on cryptography, secure systems and privacy-preserving technologies.',
     type: 'Completion',
-    image: '/public/images/NPTEL_Certificate.jpg', 
+    image: NPTEL_Certificate, 
   },
   ];
 

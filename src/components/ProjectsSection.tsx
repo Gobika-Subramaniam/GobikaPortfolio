@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Github, RotateCw } from "lucide-react";
+import b1 from "@/assets/images/b1.png";
+import objectDetection from "@/assets/images/objectDetection.jpg";     
+import sentimentAnalysis from "@/assets/images/sentimentAnalysis.webp";     
 
 const Projects = () => {
   const projects = [
@@ -11,7 +14,7 @@ const Projects = () => {
         "A responsive and visually appealing bakery website showcasing products and services.",
       detailedDescription:
         "This Bakery Web Page project highlights a modern, user-friendly design with React and Tailwind CSS. Features include a product gallery, contact form, smooth animations and responsive layout ensuring optimal experience across all devices.",
-      image: "public/images/b1.png",
+      image: b1,
       technologies: ["HTML", "CSS", "UI/UX Design"],
       githubUrl: "https://github.com/Gobika-Subramaniam/bakeryWeb-page",
     },
@@ -21,7 +24,7 @@ const Projects = () => {
         "Real-time object detection system with text functionality using YOLO framework.",
       detailedDescription:
         "This project integrates YOLO object detection with real-time speech output. Built with Python, OpenCV and YOLO, it detects objects from live camera feed and announces the detected objects, enhancing accessibility and interactive applications.",
-      image: "public/images/objectDetection.jpg",
+      image: objectDetection,
       technologies: ["Python", "YOLO", "OpenCV"],
       githubUrl:
         "https://github.com/Gobika-Subramaniam/Object-Detection-Using-Yolo-with-Speech-Functionality-",
@@ -32,7 +35,7 @@ const Projects = () => {
         "Analyze user text to determine positive, negative or neutral sentiment.",
       detailedDescription:
         "Developed a Deep Learning-based Sentiment Analysis model using TensorFlow and Keras. Implemented LSTM architecture to classify text sentiment as positive, negative or neutral with high accuracy.",
-      image: "public/images/sentimentAnalysis.webp",
+      image: sentimentAnalysis,
       technologies: ["Python", "LSTM", "TensorFlow", "Keras", "Deep Learning"],
       githubUrl: "https://github.com/Gobika-Subramaniam/Sentiment-Analysis",
     },

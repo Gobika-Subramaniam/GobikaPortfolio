@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Play, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import LoginPage from "@/assets/images/LoginPage.png";
+import FoodApp from "@/assets/images/FoodApp.png";
+import Task3 from "@/assets/images/Task 3.jpg";
+import Task4 from "@/assets/images/Task 4.png";
+import FoodOrderApp from "@/assets/videos/FoodOrderApp.mp4";
+import LoginPageV from "@/assets/videos/LoginPageV.mp4";
 
 const designs = [
   {
@@ -10,8 +16,8 @@ const designs = [
     description:
       'A comprehensive mobile application authentication flow featuring modern UI principles, user-friendly design approach and seamless user experience across welcome, signup and login screens.',
     tools: ['Figma'],
-    image: '/public/images/LoginPage.png',
-    videoUrl: 'public/videos/LoginPageV.mp4',
+    image: LoginPage,
+    videoUrl: LoginPageV,
   },
   {
     id: 2,
@@ -20,8 +26,8 @@ const designs = [
     description:
       'A clean and modern dashboard interface for a food order application with data visualization, user management and responsive design.',
     tools: ['Figma'],
-    image: 'public/images/FoodApp.png',
-    videoUrl: 'public/videos/FoodOrderApp.mp4',
+    image: FoodApp,
+    videoUrl: FoodOrderApp,
   },
   {
     id: 3,
@@ -30,7 +36,7 @@ const designs = [
     description:
       'A visually engaging homepage concept inspired by “The Wild Robot,” featuring organic color palettes, nature-inspired elements and storytelling-focused layout.',
     tools: ['Figma'],
-    image: 'public/images/Task 3.jpg',
+    image: Task3,
   },
   {
     id: 4,
@@ -39,13 +45,16 @@ const designs = [
     description:
       'A minimalist weather app interface showcasing real-time weather data with smooth gradient transitions, intuitive icons and clear typography for quick updates.',
     tools: ['Figma'],
-    image: 'public/images/Task 4.png',
+    image: Task4,
   },
 ];
 
 const DesignSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const [direction, setDirection] = useState('next');
+  const [visible, setVisible] = useState(false);
+  const [fullscreenImage, setFullscreenImage] = useState<string | null>(null); // 👈 Added for fullscreen
+
   const itemsPerPage = 3;
 
   const nextSlide = () => {
@@ -62,7 +71,6 @@ const DesignSection = () => {
     );
   };
 
-  const [visible, setVisible] = useState(false);
   useEffect(() => {
     const section = document.getElementById('design');
     const observer = new IntersectionObserver(
@@ -109,8 +117,11 @@ const DesignSection = () => {
                 className="min-w-[calc(100%/3)] p-4 flex justify-center"
               >
                 <div className="glass-card group p-6 rounded-2xl border border-zinc-200/10 bg-white/5 dark:bg-zinc-900/40 hover:bg-white/10 dark:hover:bg-zinc-800/60 backdrop-blur-md transition-all duration-500 shadow-xl hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between max-w-sm">
-                  {/* Image */}
-                  <div className="relative overflow-hidden rounded-xl mb-4">
+                  {/* Image (click to fullscreen) */}
+                  <div
+                    className="relative overflow-hidden rounded-xl mb-4 cursor-pointer"
+                    onClick={() => setFullscreenImage(design.image)} // 👈 Open fullscreen on click
+                  >
                     <img
                       src={design.image}
                       alt={design.title}
@@ -176,6 +187,28 @@ const DesignSection = () => {
           </button>
         </div>
       </div>
+
+      {/* Fullscreen Modal */}
+      {fullscreenImage && (
+        <div
+          className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
+          onClick={() => setFullscreenImage(null)}
+        >
+          <div className="relative max-w-5xl w-full">
+            <button
+              className="absolute top-4 right-4 text-white hover:text-red-500 transition"
+              onClick={() => setFullscreenImage(null)}
+            >
+              <X className="w-8 h-8" />
+            </button>
+            <img
+              src={fullscreenImage}
+              alt="Full view"
+              className="w-full h-auto max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 };
