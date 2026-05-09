@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Github, Linkedin, Phone, Mail, Download, FileText, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import myPhoto from '@/assets/images/my photo.png';
-import resumeFile from '@/assets/resume/S_Gobika.pdf'; // ✅ Import resume file directly
+import resumeFile from '@/assets/resume/Resume_Gobika_S.pdf'; // ✅ Import resume file directly
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
